@@ -185,19 +185,25 @@ svg text{font-family:var(--f-body)}
     <p class="note" style="color:var(--ink)">一次脈衝的回音由近到遠依序取樣，每約 2.3 m 一格，所以一次脈衝填滿的是影像的「一整列」。沿飛行方向，單一脈衝照得太寬分不清楚，要把衛星飛過時連續數百次脈衝的回音依相位疊加，才把 4 km 壓縮到約 20 m。所以每一格像素背後，是很多次脈衝共同的結果。</p>
     <p class="note" style="color:var(--ink)">Sentinel-1 IW 原始影像的格點約為斜距 2.3 m × 方位 14 m，投影到地面約 4 m × 14 m。實際能分辨開的大小（解析度）比格點稍大，地面約 5 m × 20 m。InSAR 分析時常再把幾格合併成一格（多視處理），降低雜訊，常見做成約 15 m 到數十公尺的方格。</p>
         <p class="note">右圖上半部：雷達把回音按「離衛星多遠」切格，兩條等斜距線之間沿視線方向相隔 2.3 m。這兩條線斜斜切過地面，落在地上的間距就被拉長成約 4 m。入射角越小，拉得越長。下半部：每一格都是細長條，沿飛行方向比較長，所以原始 SAR 影像直接打開會像被橫向壓扁。實務上常把斜距方向 4 格併成 1 格，得到約 16 m × 14 m、接近正方形的像素。</p>
+        <div class="card" style="gap:8px"><div class="k" style="color:var(--ink);font-weight:700">灰色虛線不是電波反射的路徑</div>
+        <p class="note" style="color:var(--ink)">電波沿青色箭頭射向地面，被地面散射後，沿原路飛回衛星。灰色虛線是等斜距線，也就是波前。它其實是以衛星為圓心的同心圓弧，衛星遠在 850 公里外，局部看起來像直線。線上每一點離衛星一樣遠，代表電波在同一瞬間抵達的位置。波前永遠垂直於電波前進的方向，圖中標了 90°。</p>
+        <p class="note" style="color:var(--ink)">衛星發射和接收用同一支天線，只有往原路折返的電波（後向散射）才收得到。如果電波真的沿灰色虛線往右上方飛，就是往旁邊飛走，衛星反而收不到。這張圖把「電波走的路」和「用來切格子的等距尺規」畫在同一張剖面上，所以容易誤會。</p></div>
       </div>
-      <div class="pane" style="min-width:0"><svg viewBox="0 0 420 470" role="img" aria-label="斜距格點投影到地面的示意" style="width:100%;height:auto;display:block">
-  <defs><marker id="dimA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>
+      <div class="pane" style="min-width:0"><svg id="svgSR" viewBox="0 0 420 470" role="img" aria-label="斜距格點投影到地面的示意" style="width:100%;height:auto;display:block">
+  <defs><marker id="dimA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker><clipPath id="skyClip"><rect x="0" y="28" width="420" height="142"/></clipPath></defs>
   <text class="t tb" x="6" y="16">① 側面看：斜距 2.3 m 落到地面約 4 m</text>
   <rect x="0" y="28" width="420" height="142" fill="var(--sky)"/>
   <rect x="0" y="170" width="420" height="16" fill="var(--ground)"/>
   <line x1="0" y1="170" x2="420" y2="170" stroke="var(--groundline)" stroke-width="2"/>
   <line x1="90" y1="170" x2="212.9" y2="84.0" stroke="var(--muted)" stroke-dasharray="5 4"/><line x1="210" y1="170" x2="332.9" y2="84.0" stroke="var(--muted)" stroke-dasharray="5 4"/><line x1="330" y1="170" x2="452.9" y2="84.0" stroke="var(--muted)" stroke-dasharray="5 4"/>
-  <line x1="18.3" y1="67.6" x2="87.7" y2="166.7" stroke="var(--accent)" stroke-width="2" marker-end="url(#dimA)"/>
-  <text class="tm" x="22.3" y="61.6" style="fill:var(--accent)">雷達視線</text>
+  <line x1="21.2" y1="71.7" x2="87.7" y2="166.7" stroke="var(--accent)" stroke-width="2" marker-end="url(#dimA)"/><line x1="91.5" y1="161.6" x2="28.4" y2="71.5" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#dimA)"/><line x1="141.2" y1="71.7" x2="207.7" y2="166.7" stroke="var(--accent)" stroke-width="2" marker-end="url(#dimA)"/><line x1="211.5" y1="161.6" x2="148.4" y2="71.5" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#dimA)"/>
+  <path d="M165.9,107.1 L172.5,102.5 L177.1,109.0" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text class="tm" x="140.5" y="117.6">90°</text>
+  <g id="wfA" clip-path="url(#skyClip)"></g>
+  <text class="tm" x="6" y="44" style="fill:var(--accent)">青色實線：電波沿視線射向地面</text>
+  <text class="tm" x="6" y="58" style="fill:var(--accent)">青色虛線：沿原路回到衛星</text>
   <line x1="90" y1="170" x2="90" y2="100" stroke="var(--muted)" stroke-dasharray="2 3"/>
   <path d="M90,136 A34,34 0 0 0 70.5,142.1" fill="none" stroke="var(--ink)"/>
-  <text class="t" x="78.0" y="130" text-anchor="end">θ≈35°</text>
+  <text class="t" x="97" y="128">θ≈35°</text>
   <line x1="196.5" y1="95.4" x2="236.1" y2="152.0" stroke="var(--fore)" stroke-width="2.5" marker-start="url(#dimA)" marker-end="url(#dimA)"/>
   <rect x="226.5" y="97.7" width="96" height="20" rx="3" fill="var(--panel)"/>
   <text class="t tb" x="232.5" y="111.7" style="fill:var(--fore)">斜距 2.3 m</text>
@@ -205,7 +211,8 @@ svg text{font-family:var(--f-body)}
   <line x1="212" y1="198" x2="328" y2="198" stroke="var(--back)" stroke-width="1.2" opacity=".6" marker-start="url(#dimA)" marker-end="url(#dimA)"/>
   <text class="t tb" x="150" y="216" text-anchor="middle" style="fill:var(--back)">地面約 4 m</text>
   <text class="t tb" x="270" y="216" text-anchor="middle" style="fill:var(--back);opacity:.7">約 4 m</text>
-  <text class="tm" x="250" y="44">灰色虛線：等斜距線</text>
+  <text class="tm" x="236" y="44">灰色虛線：等斜距線（波前）</text>
+  <text class="tm" x="236" y="58">各點離衛星一樣遠，不是電波路徑</text>
   <text class="tm" x="6" y="236">地面間距 = 斜距間距 ÷ sin θ = 2.3 ÷ sin 35° ≈ 4 m</text>
   <text class="t tb" x="6" y="264">② 從上往下看：每一格的形狀</text>
   <text class="tm" x="30" y="284">原始影像（斜距 × 方位）</text>
@@ -223,7 +230,7 @@ svg text{font-family:var(--f-body)}
   <line x1="12" y1="404" x2="12" y2="296" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#dimA)"/>
   <text class="tm" x="6" y="438">↑ 方位（飛行方向）　→ 斜距（往遠端）</text>
   <text class="tm" x="230" y="438" style="fill:var(--fore)">橘框：4 格合併 ≈ 16 × 14 m</text>
-</svg></div>
+</svg><div class="controls" style="align-items:center;margin-top:8px"><button class="btn" id="wfPlay" type="button">▶ 看波前怎麼前進</button></div><p class="note" id="wfMsg" style="color:var(--ink);margin-top:6px">按下按鈕，看波前（灰色虛線）如何沿著視線掃過地面。</p></div>
     </div>
     <h3 style="margin-top:6px">斜距 2.3 m 和方位 14 m 分別從哪裡來</h3>
     <p class="note" style="color:var(--ink)">2.3 m 不是脈衝的間距，而是同一個脈衝的回音裡，相鄰兩個取樣點的距離差。雷達每秒取樣約 6,400 萬次，相鄰兩點只隔約 15 奈秒（15 × 10⁻⁹ 秒）。光在這段時間走約 4.6 m，回音一來一回要除以 2，就是 2.3 m。脈衝間距對應的是另一個方向，兩次脈衝之間衛星往前飛，照射位置沿飛行方向移動約 4 m。經過聚焦處理後，IW 模式輸出的 SLC 影像在方位方向約每 14 m 一格。</p>
@@ -609,6 +616,8 @@ svg text{font-family:var(--f-body)}
       <p>H、V 是電場的振動方向，第一個字母是發射、第二個是接收。發射與接收方向不同叫交叉極化（VH、HV），主要來自植被裡的多次散射。Sentinel-1 每次只能選一種發射方向，ESA 的觀測計畫讓陸地（含台灣）用 VV+VH，極區用 HH+HV。四種組合要全極化衛星才有。見 <a href="#amp">09 節</a>。</p></details>
     <details><summary>電波在地面多次反射再回到衛星，會不會打亂回音順序？</summary>
       <p>不會打亂脈衝之間的順序。回音要晚到 0.6 毫秒（6 × 10⁻⁴ 秒）才會錯排到下一個空檔，等於路徑要多繞約 90 km，而地面多次反射通常只多走幾公尺到幾十公尺。不過它會讓回音在同一列裡往後錯幾格，例如牆面與地面形成的二次反射，回音集中在牆腳，影像上成為很亮的線。這類穩定的強回音反而是 PS-InSAR 的好觀測點，人工角反射器也是利用三次反射。真正可能造成錯排的是「距離模糊」：刈幅外很遠的地物經天線旁瓣照到，回音剛好晚一整個空檔，形成淡淡的鬼影，Sentinel-1 在設計時已把它壓到很弱。</p></details>
+    <details><summary>圖中的灰色虛線，是電波反射出去的路徑嗎？</summary>
+      <p>不是。灰色虛線是等斜距線，也就是波前，線上每一點離衛星一樣遠，用來把回音切成一格一格。電波實際的路徑是沿雷達視線射向地面，再沿原路折返衛星，波前永遠與這條路徑垂直。Sentinel-1 用同一支天線發射與接收，只有沿原路回來的後向散射才收得到，往虛線方向飛走的電波衛星收不到。見 <a href="#scan">02 節</a>的波前動畫。</p></details>
     <details><summary>「兩條等斜距線」是什麼意思？</summary>
       <p>等斜距線是所有離衛星一樣遠的點連成的線，這些點的回音同時抵達。雷達把回音按時間切成一格一格，相鄰兩條等斜距線夾住的帶子就是一格像元。見 <a href="#range">03 節</a>。</p></details>
     <details><summary>迎視坡和背視坡如何變成合成影像？</summary>
@@ -1411,6 +1420,30 @@ document.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{PU.spd=+b.datas
 $('#puT').addEventListener('input',e=>{PU.t=+e.target.value;PU.playing=false;puUI();drawPu();});
 try{new IntersectionObserver(es=>{PU.vis=es[0].isIntersecting;}).observe($('#svgPu'));}catch(e){}
 puUI();drawPu();requestAnimationFrame(tickPu);
+
+/* ---------- 02 wavefront animation ---------- */
+const WF={s:-150,run:false,last:0};
+const WSN=Math.sin(35*R0), WCS=Math.cos(35*R0);
+function drawWF(){
+  const g=$('#wfA'); if(!g) return; const s=WF.s; let h='';
+  if(WF.run||s>-150){
+    const q=[90+s*WSN,170+s*WCS], L=420;
+    h+=`<line x1="${(q[0]-L*WCS).toFixed(1)}" y1="${(q[1]+L*WSN).toFixed(1)}" x2="${(q[0]+L*WCS).toFixed(1)}" y2="${(q[1]-L*WSN).toFixed(1)}" stroke="var(--muted)" stroke-width="4" opacity=".55"/>`;
+    [90,210].forEach(x=>{const hit=(x-90)*WSN, d=s-hit;
+      if(d<0&&d>-130){const p=[x+d*WSN,170+d*WCS];h+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" fill="var(--accent)"/>`;}
+      if(d>=0&&d<130){const p=[x-d*WSN+WCS*6,170-d*WCS-WSN*6];h+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" fill="var(--fore)" stroke="var(--panel)" stroke-width="1.5"/>`;}
+      if(d>=0&&d<14) h+=`<circle cx="${x}" cy="170" r="${6+d}" fill="none" stroke="var(--fore)" stroke-width="2" opacity="${(1-d/14).toFixed(2)}"/>`;});
+  }
+  g.innerHTML=h;
+  const m=$('#wfMsg'); if(!m) return;
+  if(!WF.run&&s<=-150) return;
+  m.textContent = s<0 ? '波前（粗灰線）沿視線往地面推進，青點是電波，走的方向和波前垂直。'
+    : s<69 ? '波前碰到第一個地面點，該點散射的回波（橘點）沿原路飛回衛星。第二個點還要再晚一點，因為它多了 2.3 m 斜距。'
+    : '波前碰到第二個地面點，它的回波也沿原路回去，比第一個晚抵達衛星，所以落在下一格。回波都不是沿灰色虛線飛走。';
+}
+function tickWF(t){if(!WF.run)return;const dt=WF.last?Math.min(100,t-WF.last):0;WF.last=t;WF.s+=dt/1000*45;
+  if(WF.s>230){WF.run=false;$('#wfPlay').textContent='▶ 再看一次';}drawWF();if(WF.run)requestAnimationFrame(tickWF);}
+$('#wfPlay').addEventListener('click',()=>{WF.s=-150;WF.run=true;WF.last=0;$('#wfPlay').textContent='播放中…';requestAnimationFrame(tickWF);});
 
 drawR(); updS(); drawS(); requestAnimationFrame(tickS);
 
