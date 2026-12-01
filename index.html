@@ -124,6 +124,7 @@ svg text{font-family:var(--f-body)}
     <a href="#quake"><span>10</span>地震後的干涉圖</a>
     <a href="#faq"><span>11</span>常見問題</a>
   </nav>
+  <p class="note" id="visits" hidden style="margin-top:4px">本頁累計瀏覽 <b class="mono" id="visitsN" style="color:var(--ink)"></b> 人次</p>
   <div>
     <div class="fringe-box"><canvas id="fringe" aria-label="示意干涉圖"></canvas></div>
     <div class="fringe-cap">示意干涉圖。每一圈完整色環代表視線方向約 2.8 公分的距離變化（C 波段波長的一半），怎麼判讀見 <a href="#fringes" style="color:var(--accent)">07 節</a>。</div>
@@ -1450,6 +1451,21 @@ drawR(); updS(); drawS(); requestAnimationFrame(tickS);
 all(); fringe();
 let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fringe,150);});
 if(document.fonts) document.fonts.ready.then(fringe);
+
+/* ---------- visit counter (GoatCounter, GitHub Pages only) ---------- */
+{
+  const GC_CODE = 'cychen-insar';   /* GoatCounter 代碼，改成你申請的代碼 */
+  if (/\.github\.io$/.test(location.hostname)) {
+    const sc = document.createElement('script');
+    sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
+    sc.dataset.goatcounter = 'https://' + GC_CODE + '.goatcounter.com/count';
+    document.body.appendChild(sc);
+    fetch('https://' + GC_CODE + '.goatcounter.com/counter/' + encodeURIComponent(location.pathname) + '.json')
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (d && d.count) { $('#visitsN').textContent = String(d.count); $('#visits').hidden = false; } })
+      .catch(() => {});
+  }
+}
 </script>
 
 </body>
