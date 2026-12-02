@@ -1457,6 +1457,7 @@ if(document.fonts) document.fonts.ready.then(fringe);
   const GC_CODE = 'cychen59';   /* GoatCounter 代碼 */
   if (/\.github\.io$/.test(location.hostname)) {
     const box = $('#visits'), num = $('#visitsN'), base = 'https://' + GC_CODE + '.goatcounter.com';
+    const PATH = location.pathname.replace(/\/+$/, '') || '/';   /* GoatCounter 記錄的路徑不含結尾斜線 */
     num.textContent = '讀取中'; box.hidden = false;
     const sc = document.createElement('script');
     sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
@@ -1467,8 +1468,8 @@ if(document.fonts) document.fonts.ready.then(fringe);
     const img = () => { const im = new Image();
       im.onload = () => { num.textContent = ''; im.alt = '瀏覽人次'; im.style.cssText = 'height:1.2em;vertical-align:middle'; num.appendChild(im); };
       im.onerror = () => { num.textContent = '尚無統計資料'; };
-      im.src = base + '/counter/' + encodeURIComponent(location.pathname) + '.svg?no_branding=1&style=plain'; };
-    get(location.pathname)
+      im.src = base + '/counter/' + encodeURIComponent(PATH) + '.svg?no_branding=1&style=plain'; };
+    get(PATH)
       .then(d => d && d.count ? d : get('TOTAL'))
       .then(d => { if (d && d.count) num.textContent = String(d.count); else img(); });
   }
