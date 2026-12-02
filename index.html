@@ -1454,16 +1454,20 @@ if(document.fonts) document.fonts.ready.then(fringe);
 
 /* ---------- visit counter (GoatCounter, GitHub Pages only) ---------- */
 {
-  const GC_CODE = 'cychen59';   /* GoatCounter 代碼，改成你申請的代碼 */
+  const GC_CODE = 'cychen59';   /* GoatCounter 代碼 */
   if (/\.github\.io$/.test(location.hostname)) {
+    const box = $('#visits'), num = $('#visitsN');
+    num.textContent = '讀取中'; box.hidden = false;
     const sc = document.createElement('script');
     sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
     sc.dataset.goatcounter = 'https://' + GC_CODE + '.goatcounter.com/count';
     document.body.appendChild(sc);
-    fetch('https://' + GC_CODE + '.goatcounter.com/counter/' + encodeURIComponent(location.pathname) + '.json')
-      .then(r => r.ok ? r.json() : null)
-      .then(d => { if (d && d.count) { $('#visitsN').textContent = String(d.count); $('#visits').hidden = false; } })
-      .catch(() => {});
+    const base = 'https://' + GC_CODE + '.goatcounter.com/counter/';
+    const get = path => fetch(base + encodeURIComponent(path) + '.json').then(r => r.ok ? r.json() : null);
+    get(location.pathname)
+      .then(d => d && d.count ? d : get('TOTAL'))
+      .then(d => { num.textContent = d && d.count ? String(d.count) : '統計更新中'; })
+      .catch(() => { num.textContent = '暫時無法載入'; });
   }
 }
 </script>
